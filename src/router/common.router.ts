@@ -9,7 +9,7 @@ const app = express();
 
 app.use("/auth", authRouter);
 app.use("/", productRouter);
-app.use("/", cartRouter);
+app.use("/cart", cartRouter);
 app.use("/payments", paymentRouter);
 app.use("/", orderRouter);
 app.use("/admin/emails", emailRouter);

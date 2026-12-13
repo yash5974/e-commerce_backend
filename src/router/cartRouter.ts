@@ -10,18 +10,18 @@ import { authMiddleware } from "../middleware/middleware.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 const router = express.Router();
 
-router.post("/cart", authMiddleware("USER"), asyncHandler(addToCart));
-router.get("/cart", authMiddleware("USER"), asyncHandler(getCart));
+router.post("/", authMiddleware("USER"), asyncHandler(addToCart));
+router.get("/", authMiddleware("USER"), asyncHandler(getCart));
 router.patch(
-  "/cart/:productId",
+  "/:productId",
   authMiddleware("USER"),
   asyncHandler(updateCartItem),
 );
 router.delete(
-  "/cart/:productId",
+  "/:productId",
   authMiddleware("USER"),
   asyncHandler(removeCartItem),
 );
-router.delete("/cart", authMiddleware("USER"), asyncHandler(clearCart));
+router.delete("/", authMiddleware("USER"), asyncHandler(clearCart));
 
 export default router;
